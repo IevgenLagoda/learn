@@ -5,7 +5,7 @@ function useData(fetchData) {
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        fetchData().then((result) => {
+        fetchData(fetchData).then((result) => {
             setData(result);
             setLoading(false);
         });
