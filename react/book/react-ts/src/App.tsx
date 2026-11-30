@@ -22,7 +22,7 @@ function App() {
            <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count - 1)}
+          onClick={() => setCount((count) => count > 0 ? count - 1: 0)}
         >
           -
         </button>
