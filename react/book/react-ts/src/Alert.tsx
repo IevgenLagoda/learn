@@ -5,6 +5,7 @@ type AlertProps = {
   message: string;
   children?: React.ReactNode;
   closable?: boolean;
+  onClose?: () => void;
 };
 
 export function Alert({
@@ -12,8 +13,16 @@ export function Alert({
   message = "Info",
   children,
   closable = true,
+  onClose,
 }: AlertProps) {
   const [visible, setVisible] = useState(true);
+  
+  const handleClose = () => {
+    setVisible(false);
+    if (onClose) {
+      onClose();
+    }
+  };
 
   if (!visible) return null;
 
@@ -22,7 +31,7 @@ export function Alert({
       <p>
         {icon} {message}
         {closable && (
-          <button onClick={() => setVisible(false)} className="close-button">
+          <button aria-lable="Close" onClick={handleClose} className="close-button">
             <span>X</span>
           </button>
         )}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./App.css";
-import {Alert} from "./alert";
+import { Alert } from "./Alert";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -8,7 +8,8 @@ function App() {
   return (
     <>
       <Alert icon="ℹ️" message="Info" >We're doing great!</Alert>
-      <Alert icon="⚠️" message="Alert">This is an alert message!
+      <Alert icon="⚠️" message="Alert" onClose={() => alert("Alert closed!")}>
+        This is an alert message!
       </Alert>
       <section id="center">
         <button
