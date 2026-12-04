@@ -7,38 +7,36 @@ function App() {
   const [showAlert, setShowAlert] = useState(false);
 
   return (
-    <>
-      <section id="center">
-        {showAlert && (
-          <Alert icon="⚠️" message="Alert" onClose={() => setShowAlert(false)}>
-            This is an alert message!
-          </Alert>
-        )}
-        <button
-          type="button"
-          className="counter"
-          onClick={() => {
-            setShowAlert(false);
-            setCount((count) => count + 1)}
+    <section id="center">
+      {showAlert && (
+        <Alert icon="⚠️" message="Alert" onClose={() => setShowAlert(false)}>
+          We support only positive numbers. Please increase the count to avoid this alert.
+        </Alert>
+      )}
+      <button
+        type="button"
+        className="counter"
+        onClick={() => {
+          setShowAlert(false);
+          setCount((count) => count + 1);
+        }}
+      >
+        +
+      </button>
+      <span className="counter-text">Count: {count}</span>
+      <button
+        type="button"
+        className="counter"
+        onClick={() => {
+          if (count === 0) {
+            setShowAlert(true);
           }
-        >
-          +
-        </button>
-        <span className="counter-text">Count: {count}</span>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => {
-            if (count === 0) {
-              setShowAlert(true);
-            }
-            setCount((count) => (count > 0 ? count - 1 : 0));
-          }}
-        >
-          -
-        </button>
-      </section>
-    </>
+          setCount((count) => (count > 0 ? count - 1 : 0));
+        }}
+      >
+        -
+      </button>
+    </section>
   );
 }
 

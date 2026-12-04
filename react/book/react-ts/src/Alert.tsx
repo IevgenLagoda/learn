@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type AlertProps = {
   icon?: string;
@@ -23,6 +23,10 @@ export function Alert({
       onClose();
     }
   };
+
+  useEffect(() => {
+    console.log('Alert component mounted with message:', message);
+  }, [message]);
 
   if (!visible) return null;
 
