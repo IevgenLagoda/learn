@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import { Alert } from "./Alert";
+import { PersonScore } from "./PersonScore";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -13,6 +14,7 @@ function App() {
           We support only positive numbers. Please increase the count to avoid this alert.
         </Alert>
       )}
+      <PersonScore />
       <button
         type="button"
         className="counter"
@@ -20,9 +22,7 @@ function App() {
           setShowAlert(false);
           setCount((count) => count + 1);
         }}
-      >
-        +
-      </button>
+      >+</button>
       <span className="counter-text">Count: {count}</span>
       <button
         type="button"
@@ -33,9 +33,7 @@ function App() {
           }
           setCount((count) => (count > 0 ? count - 1 : 0));
         }}
-      >
-        -
-      </button>
+      >-</button>
     </section>
   );
 }
